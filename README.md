@@ -1,108 +1,113 @@
-# UrbanTandoorAI - Restaurant Data Engineering Pipeline
 
-## Project Overview
-UrbanTandoorAI is a restaurant data engineering project designed to ingest, validate, clean, and load restaurant menu and inventory datasets into PostgreSQL.
+# UrbanTandoorAI
 
-The project uses source Excel and Word documents provided for Urban Tandoor & Grill.
+Restaurant data engineering pipeline and MongoDB-powered AI assistant for Urban Tandoor & Grill.
 
-## Phase 01 — Data Engineering Pipeline
+## Features
 
-### Features
-- Excel and Word source data inspection
-- Data quality validation
-- CSV data extraction and cleaning
-- PostgreSQL database integration
-- Automated database table creation
-- CSV-to-PostgreSQL data loading
-- End-to-end pipeline execution
+### Phase 01 — Data Engineering
+- Excel and Word data ingestion
+- Data validation and cleaning
+- 19 structured CSV datasets
+- PostgreSQL integration
+- Document embeddings generation
+- Incremental pipeline updates
 
-### Technologies
-- Python 3
+### Phase 02 — MongoDB & AI Assistant
+- MongoDB Atlas integration
+- Import of 19 datasets (1,593 records)
+- Migration of 1,594 document embeddings
+- FastAPI CRUD endpoints
+- Groq-powered restaurant chatbot
+- Menu, branch, category and variant information retrieval
+
+## Tech Stack
+
+- Python
+- FastAPI
+- MongoDB Atlas / PyMongo
+- PostgreSQL / SQLAlchemy
+- Groq API
+- FastEmbed
 - Pandas
-- PostgreSQL 18
-- SQLAlchemy
-- Psycopg
-- python-dotenv
 - OpenPyXL
 - python-docx
 
-## Project Structure
+## Setup
 
-```text
-UrbanTandoorAI/
-├── data/
-├── src/
-│   ├── ingestion/
-│   ├── validation/
-│   ├── inspect_data.py
-│   ├── validate_data.py
-│   ├── export_data.py
-│   ├── db_connection.py
-│   ├── create_tables.py
-│   ├── load_data.py
-│   └── run_pipeline.py
-├── outputs/
-│   └── cleaned/
-├── reports/
-├── .env
-├── .gitignore
-└── README.md
+Clone the repository:
+
+```bash
+git clone https://github.com/HR-Builds/UrbanTandoorAI.git
+cd UrbanTandoorAI
 ```
 
-## Database
-Database: `urban_tandoor_ai`
+Create a virtual environment:
 
-Database tables: 19
+```bash
+python -m venv venv
+```
 
-## Data Processing Results
+Activate it on Windows:
 
-| Dataset | Records |
-|---|---:|
-| Menu Items | 118 |
-| Ingredients | 60 |
-| Recipes | 130 |
-| Branches | 2 |
-| Variants | 148 |
-| Add-ons | 10 |
-
-- CSV exports generated: 19
-- Validation errors: 0
-- Validation warnings: 0
-- PostgreSQL connection: Successful
-- Full pipeline execution: Successful
-
-## Run the Project
+```bash
+venv\Scripts\activate
+```
 
 Install dependencies:
 
 ```bash
-pip install pandas openpyxl sqlalchemy "psycopg[binary]" python-dotenv python-docx
+pip install -r requirements.txt
 ```
 
-Configure your `.env` file:
+Create a `.env` file in the project root:
 
 ```env
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=urban_tandoor_ai
-DB_USER=postgres
-DB_PASSWORD=your_password
+MONGODB_URI=your_mongodb_connection_string
+MONGODB_DATABASE=UrbanTandoorAI
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-Run the complete pipeline:
+Never commit `.env` or expose API credentials.
+
+## Run the API
 
 ```bash
-python src/run_pipeline.py
+python -m uvicorn src.main:app --reload
 ```
 
-## Important Notes
-- Source datasets are retained separately from cleaned exports.
-- Database staging tables currently use TEXT columns.
-- Inventory snapshots are not live stock guarantees.
-- Menu orderability requires branch, variant, and inventory checks.
-- Restaurant prices and operational information are illustrative and require verification before production use.
+Open API documentation:
+
+http://127.0.0.1:8000/docs
+
+## Main API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | API home |
+| GET | `/datasets` | List datasets |
+| GET | `/datasets/{dataset}` | Retrieve records |
+| POST | `/datasets/{dataset}` | Create record |
+| GET | `/datasets/{dataset}/{record_id}` | Retrieve one record |
+| PUT | `/datasets/{dataset}/{record_id}` | Update record |
+| DELETE | `/datasets/{dataset}/{record_id}` | Delete record |
+| POST | `/chat` | Ask restaurant chatbot |
+
+## Project Notes
+
+- MongoDB stores the imported restaurant datasets and migrated embeddings.
+- The current chatbot retrieves structured MongoDB records and uses Groq to generate answers.
+- Embeddings are preserved but are not currently used for vector search.
+- Dataset orderability does not guarantee live inventory availability.
+- Restaurant prices and operational information are illustrative.
+
+## Security
+
+Keep MongoDB credentials and Groq API keys in environment variables. Do not upload `.env` to GitHub.
 
 ## Project Status
-**Phase 01 — Data Engineering Pipeline: Completed**
 
-Future phases can include structured database schemas, live inventory management, restaurant APIs, and AI-powered ordering assistance.
+**Phase 01: Completed**
+
+**Phase 02: MongoDB integration, FastAPI CRUD and chatbot implemented.**
