@@ -302,10 +302,7 @@ def restaurant_chat(request: ChatRequest):
 
         return {
             "session_id": session_id,
-            "answer": answer,
-            "category": result.get("category") or "unknown",
-            "sources": result.get("sources") or [],
-            "latency_ms": result.get("latency_ms", 0)
+            "answer": answer            
         }
 
     except HTTPException:
